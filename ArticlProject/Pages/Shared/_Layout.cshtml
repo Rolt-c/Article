@@ -1,0 +1,95 @@
+@{
+    var page = (ViewContext.RouteData.Values["page"] as string) ?? string.Empty;
+    string Active(string p) => string.Equals(page, p, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="مجلة عربية رقمية تتيح لك نشر مقالاتك ومشاركتها مع الآخرين" />
+    <title>@ViewData["Title"] - مقالاتي</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="site-body">
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <nav class="site-nav" aria-label="التنقل الرئيسي">
+                <a class="brand" asp-area="" asp-page="/Index">
+                    <span class="brand-mark"><span class="ic ic-pen"></span></span>
+                    <span>مقالاتي</span>
+                </a>
+                <button class="nav-toggle" type="button" data-nav-toggle="#mainNav" aria-controls="mainNav"
+                        aria-expanded="false" aria-label="تبديل التنقل">
+                    <span class="ic ic-menu"></span>
+                </button>
+                <div class="nav-collapse" id="mainNav">
+                    <ul class="nav-links">
+                        <li><a class="@Active("/Index")" asp-area="" asp-page="/Index">الرئيسية</a></li>
+                        <li><a class="@Active("/AllUsers")" asp-area="" asp-page="/AllUsers">الناشرون</a></li>
+                        <li><a class="@Active("/About")" asp-area="" asp-page="/About">من نحن</a></li>
+                        <li><a class="@Active("/Contact")" asp-area="" asp-page="/Contact">اتصل بنا</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <partial name="_LoginPartial" />
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="btn btn-secondary btn-sm" asp-area="" asp-page="/AdminIndex"><span class="ic ic-dashboard"></span> لوحة التحكم</a>
+                        }
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    @* Hero is rendered only by pages that define @section Hero (the home page). *@
+    @await RenderSectionAsync("Hero", required: false)
+
+    <main role="main" class="pb-4">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <a class="brand text-white mb-3" asp-area="" asp-page="/Index" style="color:#fff!important">
+                        <span class="brand-mark" style="background:var(--accent)"><span class="ic ic-pen"></span></span>
+                        <span>مقالاتي</span>
+                    </a>
+                    <p class="mb-0">مجلة عربية رقمية تتيح لك نشر المقالات مع حفظ كامل الحقوق.</p>
+                </div>
+                <div class="col-6 col-lg-3 offset-lg-1">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a asp-area="" asp-page="/Index">الرئيسية</a></li>
+                        <li><a asp-area="" asp-page="/AllUsers">الناشرون</a></li>
+                        <li><a asp-area="" asp-page="/About">من نحن</a></li>
+                        <li><a asp-area="" asp-page="/Contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5>من نحن؟</h5>
+                    <p class="mb-0">ندعم الكتّاب لنشر مقالاتهم ومشاركتها مع الآخرين.</p>
+                </div>
+            </div>
+            <div class="footer-copy text-center">
+                &copy; @DateTime.UtcNow.Year مقالاتي - جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

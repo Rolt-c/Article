@@ -1,0 +1,19 @@
+@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "تأكيد الايميل";
+}
+
+<div class="auth-wrap">
+    <div class="w-100">
+        <div class="auth-card auth-centered">
+            <div class="auth-icon @(Model.Succeeded ? "success" : "danger")"><span class="ic ic-mail"></span></div>
+            <h2>@ViewData["Title"]</h2>
+            <div class="alert @(Model.Succeeded ? "alert-success" : "alert-danger")">@Model.StatusMessage</div>
+            @if (Model.Succeeded)
+            {
+                <a class="btn btn-primary" asp-page="./Login">تسجيل الدخول</a>
+            }
+        </div>
+    </div>
+</div>

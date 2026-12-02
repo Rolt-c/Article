@@ -1,0 +1,15 @@
+@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "قفل الحساب";
+}
+
+<div class="auth-wrap">
+    <div class="w-100">
+        <div class="auth-card auth-centered">
+            <div class="auth-icon danger"><span class="ic ic-lock"></span></div>
+            <h2>@ViewData["Title"]</h2>
+            <p class="text-danger mb-0">تم قفل حسابك مؤقتاً بسبب محاولات تسجيل دخول خاطئة متكررة. الرجاء المحاولة بعد 5 دقائق.</p>
+        </div>
+    </div>
+</div>

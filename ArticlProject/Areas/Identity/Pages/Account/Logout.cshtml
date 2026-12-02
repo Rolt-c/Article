@@ -1,0 +1,16 @@
+@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "تسجيل الخروج";
+}
+
+<div class="auth-wrap">
+    <div class="w-100">
+        <div class="auth-card auth-centered">
+            <div class="auth-icon success"><span class="ic ic-logout"></span></div>
+            <h2>@ViewData["Title"]</h2>
+            <p class="lead-sm">لقد قمت بتسجيل الخروج بنجاح من الموقع.</p>
+            <a class="btn btn-primary" asp-area="" asp-page="/Index">الرجوع إلى الرئيسية</a>
+        </div>
+    </div>
+</div>

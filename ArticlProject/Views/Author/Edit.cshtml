@@ -1,0 +1,78 @@
+@model AuthorView
+@{
+    ViewData["Title"] = "حسابي";
+    var currentImage = ViewData["CurrentImage"] as string;
+    var isAdmin = (ViewData["IsAdmin"] as bool?) ?? false;
+}
+
+<div class="row">
+    <div class="col-lg-8 col-xl-7">
+        <div class="form-card">
+            <h2 class="mb-1">تعديل بيانات الناشر</h2>
+            <p class="text-muted">بيانات الناشر</p>
+            <form asp-action="Edit" asp-route-id="@Model.Id" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label"></label>
+                    <input asp-for="UserName" class="form-control" readonly dir="ltr" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ProfileImageUrl" class="form-label"></label>
+                    <div id="authorPreview" class="image-preview round @(string.IsNullOrEmpty(currentImage) ? "" : "has-image")">
+                        <span class="ph"><span class="ic ic-user"></span></span>
+                        @if (!string.IsNullOrEmpty(currentImage))
+                        {
+                            <img src="~/Images/@currentImage" alt="" />
+                        }
+                        else
+                        {
+                            <img src="" alt="" />
+                        }
+                    </div>
+                    <input asp-for="ProfileImageUrl" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" data-preview="#authorPreview" />
+                    <div class="form-text">jpg, jpeg, png أو webp - بحد أقصى 2 ميغابايت.</div>
+                    <span asp-validation-for="ProfileImageUrl" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Bio" class="form-label"></label>
+                    <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Bio" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="FaceBook" class="form-label"></label>
+                    <input asp-for="FaceBook" class="form-control" dir="ltr" />
+                    <span asp-validation-for="FaceBook" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Instagram" class="form-label"></label>
+                    <input asp-for="Instagram" class="form-control" dir="ltr" />
+                    <span asp-validation-for="Instagram" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Twitter" class="form-label"></label>
+                    <input asp-for="Twitter" class="form-control" dir="ltr" />
+                    <span asp-validation-for="Twitter" class="text-danger"></span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><span class="ic ic-check"></span> حفظ</button>
+                </div>
+            </form>
+        </div>
+        @if (isAdmin)
+        {
+            <a class="back-link" asp-action="Index"><span class="ic ic-arrow-right"></span> الرجوع إلى المستخدمين</a>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,39 @@
+Maqalati (مقالاتي) - Project Notes/ any extra info i might remember to add later on. // 2026-11-4
+
+What it is?
+A website where people can sign up, write articles and publish them. Visitors can read, search and filter by category without an account. "account needed for writing"
+
+
+Main pages
+Home - latest articles, search box, category buttons, 6 per page.
+Article - full article with author name, date and share buttons.
+Publishers - list of authors with photo, bio and social links.
+About / Contact - simple info pages.
+Dashboard - for logged in users: add, edit and delete their own articles and edit their profile. "Advanced admin only dashboard to edit everyone Articles"
+
+Roles
+Visitor - can only browse and read.
+User - gets this automatically when signing up. Manages own articles and profile.
+Admin - everything a user can do, plus categories, all users and site-wide numbers.
+
+Database (MaqalatiData)
+Category, Author and AuthorPost are our tables. The rest (AspNet...) are the login tables made by Identity.
+Each article belongs to one author and one category.
+Authors are linked to their login account by UserId.
+
+Sign up 
+1. User fills the form (name, email, password). "password must be advanced not basic include $ # @ %"
+2. The account is created and a profile (Author row) is added.
+3. A confirmation email is sent. The user must click the link before logging in. "SMTP needed"
+
+Notes
+- Images allowed: jpg, jpeg, png, webp, max 2 MB.
+- Passwords are hashed by Identity, we never store them as plain text.
+- Email is sent through Gmail SMTP using an app password.
+
+How to run 
+Open the .sln in Visual Studio 2022 (needs the .NET 8 SDK), press F5. can work on Visual Studio 2019 brave and chrome only. 
+
+Admin account. sign up is working too!
+Email: admin@example.com
+Password: Admin@12345

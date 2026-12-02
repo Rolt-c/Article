@@ -1,0 +1,20 @@
+@model AuthorPost
+@{
+    ViewData["Title"] = "تفاصيل المشاركة";
+}
+
+<div class="panel">
+    <img src="~/Images/@Model.PostImageUrl" alt="" style="width:100%;max-height:340px;object-fit:cover;display:block" />
+    <dl class="detail-list">
+        <dt>@Html.DisplayNameFor(m => m.PostTitle)</dt><dd class="fw-semibold">@Model.PostTitle</dd>
+        <dt>@Html.DisplayNameFor(m => m.PostCategory)</dt><dd><span class="tag">@Model.PostCategory</span></dd>
+        <dt>@Html.DisplayNameFor(m => m.FullName)</dt><dd>@Model.FullName</dd>
+        <dt>@Html.DisplayNameFor(m => m.UserName)</dt><dd><span dir="ltr">@Model.UserName</span></dd>
+        <dt>@Html.DisplayNameFor(m => m.AddedDate)</dt><dd>@ArabicDate.Format(Model.AddedDate)</dd>
+        <dt>@Html.DisplayNameFor(m => m.PostDescription)</dt><dd style="white-space: pre-line">@Model.PostDescription</dd>
+    </dl>
+</div>
+<div class="form-actions">
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><span class="ic ic-edit"></span> تعديل</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">الرجوع إلى المشاركات</a>
+</div>

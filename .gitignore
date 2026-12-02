@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+ArticlProject/wwwroot/Images/*
+!ArticlProject/wwwroot/Images/.gitkeep
+# Never commit secrets
+appsettings.Secrets.json
+
+# SMTP password goes in User Secrets (see README), never in appsettings files

@@ -1,0 +1,54 @@
+@model AuthorPostView
+@{
+    ViewData["Title"] = "مشاركة جديدة";
+}
+
+<div class="row">
+    <div class="col-xl-9">
+        <div class="form-card">
+            <h2 class="mb-1">إنشاء مشاركة</h2>
+            <p class="text-muted">معلومات المشاركة</p>
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="mb-3">
+                            <label asp-for="PostCategory" class="form-label"></label>
+                            <select asp-for="PostCategory" asp-items="(SelectList)ViewBag.Categories" class="form-select"></select>
+                            <span asp-validation-for="PostCategory" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PostTitle" class="form-label"></label>
+                            <input asp-for="PostTitle" class="form-control" />
+                            <span asp-validation-for="PostTitle" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PostDescription" class="form-label"></label>
+                            <textarea asp-for="PostDescription" class="form-control" rows="10"></textarea>
+                            <span asp-validation-for="PostDescription" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <label asp-for="PostImageUrl" class="form-label"></label>
+                        <div id="postPreview" class="image-preview">
+                            <span class="ph"><span class="ic ic-image"></span>معاينة صورة الغلاف</span>
+                            <img src="" alt="" />
+                        </div>
+                        <input asp-for="PostImageUrl" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" data-preview="#postPreview" />
+                        <div class="form-text">jpg, jpeg, png أو webp - بحد أقصى 2 ميغابايت.</div>
+                        <span asp-validation-for="PostImageUrl" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><span class="ic ic-check"></span> إنشاء</button>
+                    <a class="btn btn-outline-secondary" asp-action="Index">إلغاء</a>
+                </div>
+            </form>
+        </div>
+        <a class="back-link" asp-action="Index"><span class="ic ic-arrow-right"></span> الرجوع إلى المشاركات</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

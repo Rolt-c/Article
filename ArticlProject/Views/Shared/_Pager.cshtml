@@ -1,0 +1,25 @@
+@* Cursor-style paging: "التالي" carries the Id of the last item shown. *@
+@{
+    var isSearch = (ViewData["IsSearch"] as bool?) ?? false;
+    var isFirstPage = (ViewData["IsFirstPage"] as bool?) ?? true;
+    var nextId = ViewData["NextId"] as int?;
+}
+@if (isSearch)
+{
+    <div class="pager">
+        <a class="pager-btn" asp-action="Index"><span class="ic ic-arrow-right"></span> عرض الكل</a>
+    </div>
+}
+else if (!isFirstPage || nextId.HasValue)
+{
+    <nav class="pager" aria-label="التنقل بين الصفحات">
+        @if (!isFirstPage)
+        {
+            <a class="pager-btn" asp-action="Index" asp-route-id="0">الصفحة الأولى</a>
+        }
+        @if (nextId.HasValue)
+        {
+            <a class="pager-btn primary" asp-action="Index" asp-route-id="@nextId.Value">التالي <span class="ic ic-chev-left"></span></a>
+        }
+    </nav>
+}

@@ -1,0 +1,62 @@
+@model IEnumerable<Author>
+@{
+    ViewData["Title"] = "المستخدمون";
+}
+
+<div class="panel">
+    <div class="toolbar">
+        <form method="get" asp-action="Search" class="search-field" role="search">
+            <span class="ic ic-search"></span>
+            <input type="search" name="SearchItem" class="form-control" placeholder="ابحث عن ناشر" aria-label="بحث" />
+            <button type="submit" class="btn btn-secondary">بحث</button>
+        </form>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state" style="border:0"><div><span class="ic ic-users"></span></div>لا توجد بيانات لعرضها.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.ProfileImageUrl)</th>
+                        <th>@Html.DisplayNameFor(m => m.UserName)</th>
+                        <th>@Html.DisplayNameFor(m => m.FullName)</th>
+                        <th>@Html.DisplayNameFor(m => m.Bio)</th>
+                        <th>@Html.DisplayNameFor(m => m.FaceBook)</th>
+                        <th>@Html.DisplayNameFor(m => m.Instagram)</th>
+                        <th>@Html.DisplayNameFor(m => m.Twitter)</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@(string.IsNullOrEmpty(item.ProfileImageUrl) ? Url.Content("~/img/default-avatar.png") : Url.Content("~/Images/" + item.ProfileImageUrl))"
+                                     class="thumb round" alt="" />
+                            </td>
+                            <td><span dir="ltr">@item.UserName</span></td>
+                            <td class="fw-semibold">@item.FullName</td>
+                            <td><div class="cell-clip" title="@item.Bio">@item.Bio</div></td>
+                            <td><div class="cell-clip" dir="ltr">@item.FaceBook</div></td>
+                            <td><div class="cell-clip" dir="ltr">@item.Instagram</div></td>
+                            <td><div class="cell-clip" dir="ltr">@item.Twitter</div></td>
+                            <td class="text-end">
+                                <div class="row-actions">
+                                    <a class="btn-icon" asp-action="Edit" asp-route-id="@item.Id" title="تعديل" aria-label="تعديل"><span class="ic ic-edit"></span></a>
+                                    <a class="btn-icon danger" asp-action="Delete" asp-route-id="@item.Id" title="حذف" aria-label="حذف"><span class="ic ic-trash"></span></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<partial name="_Pager" />
