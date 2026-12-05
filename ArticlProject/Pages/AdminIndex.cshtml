@@ -1,0 +1,60 @@
+@page
+@model AdminIndexModel
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "الرئيسية";
+}
+
+<section class="welcome-card mb-4">
+    <h2>مرحباً بك</h2>
+    <p class="mb-0">يسعدنا انضمامك إلينا، يمكنك من خلال لوحة التحكم إدارة المحتوى الخاص بك على الموقع.</p>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-ico"><span class="ic ic-file"></span></div>
+            <div>
+                <div class="stat-num">@Model.AllPost</div>
+                <div class="stat-label">@(Model.IsAdmin ? "إجمالي مشاركات الموقع" : "مشاركاتك الكلية")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-ico warm"><span class="ic ic-trend"></span></div>
+            <div>
+                <div class="stat-num">@Model.PostLastMonth</div>
+                <div class="stat-label">@(Model.IsAdmin ? "مشاركات الموقع في آخر شهر" : "مشاركاتك في آخر شهر")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-ico ink"><span class="ic ic-chart"></span></div>
+            <div>
+                <div class="stat-num">@Model.PostThisYear</div>
+                <div class="stat-label">@(Model.IsAdmin ? "مشاركات الموقع في آخر سنة" : "مشاركاتك في آخر سنة")</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="page-title mb-3" style="font-size:1.15rem">إجراءات سريعة</h2>
+<div class="row g-3">
+    <div class="col-sm-6 col-lg-3">
+        <a class="quick-card" href="/Post/Create"><span class="ico"><span class="ic ic-plus"></span></span> مشاركة جديدة</a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a class="quick-card" href="/Post/Index"><span class="ico"><span class="ic ic-file"></span></span> إدارة المقالات</a>
+    </div>
+    @if (Model.IsAdmin)
+    {
+        <div class="col-sm-6 col-lg-3">
+            <a class="quick-card" href="/Category/Index"><span class="ico"><span class="ic ic-tag"></span></span> الأصناف</a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <a class="quick-card" href="/Author/Index"><span class="ico"><span class="ic ic-users"></span></span> المستخدمون</a>
+        </div>
+    }
+</div>

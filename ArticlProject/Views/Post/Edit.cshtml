@@ -1,0 +1,71 @@
+@model AuthorPostView
+@{
+    ViewData["Title"] = "تعديل مشاركة";
+    var currentImage = ViewData["CurrentImage"] as string;
+}
+
+<div class="row">
+    <div class="col-xl-9">
+        <div class="form-card">
+            <h2 class="mb-1">تعديل المشاركة</h2>
+            <p class="text-muted">بيانات المشاركة</p>
+            <form asp-action="Edit" asp-route-id="@Model.Id" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                @* Preserved on POST; the server still decides ownership from the database row. *@
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="UserName" />
+                <input type="hidden" asp-for="FullName" />
+                <input type="hidden" asp-for="AuthorId" />
+                <input type="hidden" asp-for="CategoryId" />
+                <input type="hidden" asp-for="AddedDate" />
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="mb-3">
+                            <label asp-for="PostCategory" class="form-label"></label>
+                            <select asp-for="PostCategory" asp-items="(SelectList)ViewBag.Categories" class="form-select"></select>
+                            <span asp-validation-for="PostCategory" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PostTitle" class="form-label"></label>
+                            <input asp-for="PostTitle" class="form-control" />
+                            <span asp-validation-for="PostTitle" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PostDescription" class="form-label"></label>
+                            <textarea asp-for="PostDescription" class="form-control" rows="10"></textarea>
+                            <span asp-validation-for="PostDescription" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <label asp-for="PostImageUrl" class="form-label"></label>
+                        <div id="postPreview" class="image-preview @(string.IsNullOrEmpty(currentImage) ? "" : "has-image")">
+                            <span class="ph"><span class="ic ic-image"></span>معاينة صورة الغلاف</span>
+                            @if (!string.IsNullOrEmpty(currentImage))
+                            {
+                                <img src="~/Images/@currentImage" alt="" />
+                            }
+                            else
+                            {
+                                <img src="" alt="" />
+                            }
+                        </div>
+                        <input asp-for="PostImageUrl" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" data-preview="#postPreview" />
+                        <div class="form-text">اترك الحقل فارغاً للاحتفاظ بالصورة الحالية.</div>
+                        <span asp-validation-for="PostImageUrl" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><span class="ic ic-check"></span> حفظ</button>
+                    <a class="btn btn-outline-secondary" asp-action="Index">إلغاء</a>
+                </div>
+            </form>
+        </div>
+        <a class="back-link" asp-action="Index"><span class="ic ic-arrow-right"></span> الرجوع إلى المشاركات</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

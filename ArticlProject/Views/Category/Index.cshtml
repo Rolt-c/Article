@@ -1,0 +1,50 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "الأصناف";
+}
+
+<div class="panel">
+    <div class="toolbar">
+        <form method="get" asp-action="Search" class="search-field" role="search">
+            <span class="ic ic-search"></span>
+            <input type="search" name="SearchItem" class="form-control" placeholder="ابحث عن صنف" aria-label="بحث" />
+            <button type="submit" class="btn btn-secondary">بحث</button>
+        </form>
+        <a class="btn btn-primary" asp-action="Create"><span class="ic ic-plus"></span> إضافة صنف جديد</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state" style="border:0"><div><span class="ic ic-tag"></span></div>لا توجد أصناف لعرضها.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.Id)</th>
+                        <th>@Html.DisplayNameFor(m => m.Name)</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td><span class="tag">@item.Name</span></td>
+                            <td class="text-end">
+                                <div class="row-actions">
+                                    <a class="btn-icon" asp-action="Edit" asp-route-id="@item.Id" title="تعديل" aria-label="تعديل"><span class="ic ic-edit"></span></a>
+                                    <a class="btn-icon danger" asp-action="Delete" asp-route-id="@item.Id" title="حذف" aria-label="حذف"><span class="ic ic-trash"></span></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<partial name="_Pager" />

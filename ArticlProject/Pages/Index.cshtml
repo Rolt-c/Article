@@ -1,0 +1,105 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+@section Hero {
+    <section class="hero-editorial">
+        <div class="container">
+            <span class="hero-kicker"><span class="ic ic-book"></span> مجلة عربية رقمية</span>
+            <h1 class="hero-title">مقالات تستحق أن <em>تُقرأ</em> وتُشارَك</h1>
+            <p class="hero-lead">منصة تجمع الكتّاب والقرّاء في مكان واحد؛ اكتب مقالتك، انشرها، واكتشف ما يكتبه الآخرون حسب الصنف أو البحث.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary btn-lg" href="#latest">تصفّح المقالات <span class="ic ic-arrow-left"></span></a>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a class="btn btn-ghost btn-lg" asp-area="Identity" asp-page="/Account/Register">انضم كاتباً</a>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section id="latest">
+    <div class="section-head">
+        <div>
+            <h2 class="section-title">آخر المقالات</h2>
+            <p class="section-sub">أحدث ما نُشر على المنصة</p>
+        </div>
+    </div>
+
+    <div class="filter-panel">
+        <form method="get" class="search-field" role="search">
+            <input type="hidden" name="LoadState" value="Search" />
+            <span class="ic ic-search"></span>
+            <input type="search" name="search" value="@Model.SearchText" class="form-control" placeholder="ابحث عن مقالة" aria-label="بحث" />
+            <button type="submit" class="btn btn-primary">بحث</button>
+        </form>
+        <div class="pill-row">
+            <a class="pill @(Model.SelectedCategory == null && !Model.IsSearch ? "active" : "")"
+               asp-page="/Index" asp-route-LoadState="All">جميع الأصناف</a>
+            @foreach (var category in Model.ListOfCategory)
+            {
+                <a class="pill @(Model.SelectedCategory == category.Name ? "active" : "")"
+                   asp-page="/Index" asp-route-LoadState="ByCategory" asp-route-CategoryName="@category.Name">@category.Name</a>
+            }
+        </div>
+    </div>
+
+    @if (Model.ListOfPost.Count == 0)
+    {
+        <div class="empty-state">
+            <div><span class="ic ic-file"></span></div>
+            لا توجد مقالات لعرضها حالياً.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model.ListOfPost)
+            {
+                <div class="col">
+                    <article class="story-card">
+                        <a class="story-cover" asp-page="/Article" asp-route-id="@item.Id" tabindex="-1" aria-hidden="true">
+                            <img src="~/Images/@item.PostImageUrl" alt="@item.PostTitle" loading="lazy" />
+                            <span class="story-badge">@item.PostCategory</span>
+                        </a>
+                        <div class="story-body">
+                            <h3 class="story-title"><a asp-page="/Article" asp-route-id="@item.Id">@item.PostTitle</a></h3>
+                            <p class="story-excerpt">@(item.PostDescription.Length > 110 ? item.PostDescription.Substring(0, 110) + "…" : item.PostDescription)</p>
+                            <div class="story-meta">
+                                <div class="by min-w-0"><span class="ic ic-user"></span><span>@item.FullName · @ArabicDate.Format(item.AddedDate)</span></div>
+                                <a class="story-more" asp-page="/Article" asp-route-id="@item.Id">قراءة <span class="ic ic-arrow-left"></span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+
+        @if (!Model.IsSearch && (Model.HasNext || Model.HasPrevious))
+        {
+            <nav class="pager" aria-label="التنقل بين الصفحات">
+                <a class="pager-btn" asp-page="/Index" asp-route-LoadState="All">الصفحة الأولى</a>
+                @if (Model.HasPrevious)
+                {
+                    <a class="pager-btn" asp-page="/Index" asp-route-LoadState="Prev"
+                       asp-route-id="@Model.ListOfPost.First().Id" asp-route-CategoryName="@Model.SelectedCategory"><span class="ic ic-chev-right"></span> السابق</a>
+                }
+                @if (Model.HasNext)
+                {
+                    <a class="pager-btn primary" asp-page="/Index" asp-route-LoadState="Next"
+                       asp-route-id="@Model.ListOfPost.Last().Id" asp-route-CategoryName="@Model.SelectedCategory">التالي <span class="ic ic-chev-left"></span></a>
+                }
+            </nav>
+        }
+    }
+</section>
+
+<section id="about" class="about-band text-center">
+    <div class="container">
+        <h3>حول الموقع</h3>
+        <p>نحن نوفر لك الدعم الكامل لنشر مقالاتك ومشاركتها مع الآخرين، حيث يضمن لك موقع مقالاتي كافة الحقوق للمقالات التي تنشرها على الموقع.</p>
+    </div>
+</section>

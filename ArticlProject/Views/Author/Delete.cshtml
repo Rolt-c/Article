@@ -1,0 +1,31 @@
+@model Author
+@{
+    ViewData["Title"] = "حذف ناشر";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="danger-banner">
+            <span class="ic ic-alert"></span>
+            <div><strong>هل أنت متأكد من هذا الإجراء؟</strong>لا يمكن استعادة البيانات.</div>
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="panel mb-3">
+            <dl class="detail-list">
+                <dt>@Html.DisplayNameFor(m => m.UserName)</dt><dd dir="ltr" style="text-align:end">@Model.UserName</dd>
+                <dt>@Html.DisplayNameFor(m => m.FullName)</dt><dd>@Model.FullName</dd>
+                <dt>@Html.DisplayNameFor(m => m.Bio)</dt><dd>@Model.Bio</dd>
+                <dt>@Html.DisplayNameFor(m => m.FaceBook)</dt><dd>@Model.FaceBook</dd>
+                <dt>@Html.DisplayNameFor(m => m.Instagram)</dt><dd>@Model.Instagram</dd>
+                <dt>@Html.DisplayNameFor(m => m.Twitter)</dt><dd>@Model.Twitter</dd>
+            </dl>
+        </div>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-actions mt-0">
+                <button type="submit" class="btn btn-danger"><span class="ic ic-trash"></span> حذف</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">الرجوع إلى المستخدمين</a>
+            </div>
+        </form>
+    </div>
+</div>

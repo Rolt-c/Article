@@ -1,0 +1,47 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "اشتراك جديد";
+}
+
+<div class="auth-wrap">
+    <div class="w-100">
+        <div class="auth-card">
+            <div class="auth-icon "><span class="ic ic-user"></span></div>
+            <h2>@ViewData["Title"]</h2>
+            <p class="lead-sm">إنشاء حساب جديد في الموقع.</p>
+            <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.FullName" class="form-label"></label>
+                    <input asp-for="Input.FullName" class="form-control" />
+                    <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" dir="ltr" autocomplete="username" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label"></label>
+                    <input asp-for="Input.Password" class="form-control" dir="ltr" autocomplete="new-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.ConfirmPassword" class="form-label"></label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" dir="ltr" autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">اشتراك</button>
+                <div class="auth-links justify-content-center">
+                    <span class="text-muted">لديك حساب بالفعل؟</span>
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

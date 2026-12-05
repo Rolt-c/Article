@@ -1,0 +1,30 @@
+@model Category
+@{
+    ViewData["Title"] = "إضافة صنف";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="form-card">
+            <h2 class="mb-1">إضافة صنف جديد</h2>
+            <p class="text-muted">معلومات الصنف</p>
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><span class="ic ic-check"></span> إنشاء</button>
+                    <a class="btn btn-outline-secondary" asp-action="Index">إلغاء</a>
+                </div>
+            </form>
+        </div>
+        <a class="back-link" asp-action="Index"><span class="ic ic-arrow-right"></span> الرجوع إلى الأصناف</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

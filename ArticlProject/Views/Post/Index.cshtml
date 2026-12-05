@@ -1,0 +1,59 @@
+@model IEnumerable<AuthorPost>
+@{
+    ViewData["Title"] = "المقالات";
+}
+
+<div class="panel">
+    <div class="toolbar">
+        <form method="get" asp-action="Search" class="search-field" role="search">
+            <span class="ic ic-search"></span>
+            <input type="search" name="SearchItem" class="form-control" placeholder="ابحث عن مقالة" aria-label="بحث" />
+            <button type="submit" class="btn btn-secondary">بحث</button>
+        </form>
+        <a class="btn btn-primary" asp-action="Create"><span class="ic ic-plus"></span> مشاركة جديدة</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state" style="border:0"><div><span class="ic ic-file"></span></div>لا توجد مقالات لعرضها. ابدأ بإضافة مشاركة جديدة.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.PostImageUrl)</th>
+                        <th>@Html.DisplayNameFor(m => m.PostTitle)</th>
+                        <th>@Html.DisplayNameFor(m => m.PostCategory)</th>
+                        <th>@Html.DisplayNameFor(m => m.FullName)</th>
+                        <th>@Html.DisplayNameFor(m => m.UserName)</th>
+                        <th>@Html.DisplayNameFor(m => m.AddedDate)</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><img src="~/Images/@item.PostImageUrl" class="thumb" alt="" /></td>
+                            <td class="fw-semibold"><div class="cell-clip" title="@item.PostTitle">@item.PostTitle</div></td>
+                            <td><span class="tag">@item.PostCategory</span></td>
+                            <td>@item.FullName</td>
+                            <td><span dir="ltr">@item.UserName</span></td>
+                            <td class="text-nowrap">@ArabicDate.Format(item.AddedDate)</td>
+                            <td class="text-end">
+                                <div class="row-actions">
+                                    <a class="btn-icon" asp-action="Details" asp-route-id="@item.Id" title="تفاصيل" aria-label="تفاصيل"><span class="ic ic-eye"></span></a>
+                                    <a class="btn-icon" asp-action="Edit" asp-route-id="@item.Id" title="تعديل" aria-label="تعديل"><span class="ic ic-edit"></span></a>
+                                    <a class="btn-icon danger" asp-action="Delete" asp-route-id="@item.Id" title="حذف" aria-label="حذف"><span class="ic ic-trash"></span></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<partial name="_Pager" />

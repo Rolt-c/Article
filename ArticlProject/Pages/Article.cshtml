@@ -1,0 +1,51 @@
+@page "{id:int}"
+@model ArticleModel
+@{
+    ViewData["Title"] = Model.Post.PostTitle;
+    var url = Uri.EscapeDataString(Model.ShareUrl);
+    var text = Uri.EscapeDataString(Model.Post.PostTitle);
+    var whatsApp = $"https://wa.me/?text={text}%20{url}";
+    var authorName = Model.Post.FullName ?? string.Empty;
+    var initial = authorName.Length > 0 ? authorName.Substring(0, 1) : "؟";
+}
+
+<article>
+    <header class="article-head">
+        <div class="article-wrap">
+            <span class="article-cat">@Model.Post.PostCategory</span>
+            <h1 class="article-title">@Model.Post.PostTitle</h1>
+            <div class="article-meta">
+                <span class="ic ic-user"></span><strong>@Model.Post.FullName</strong>
+                <span>·</span>
+                <span class="ic ic-calendar"></span><span>@ArabicDate.Format(Model.Post.AddedDate)</span>
+            </div>
+        </div>
+    </header>
+
+    <img class="article-cover" src="~/Images/@Model.Post.PostImageUrl" alt="@Model.Post.PostTitle" />
+
+    <div class="article-wrap">
+        @* Razor encodes the text, so user-entered HTML is shown as text and never run. *@
+        <div class="article-body">@Model.Post.PostDescription</div>
+
+        <div class="author-card">
+            <div class="avatar-lg">@initial</div>
+            <div>
+                <small>كتبها</small>
+                <strong>@Model.Post.FullName</strong>
+            </div>
+        </div>
+
+        <div class="share-box">
+            <strong><span class="ic ic-share"></span> شارك المقالة</strong>
+            <a class="share-pill" target="_blank" rel="noopener noreferrer"
+               href="https://www.facebook.com/sharer/sharer.php?u=@url"><span class="ic ic-facebook"></span> فيسبوك</a>
+            <a class="share-pill" target="_blank" rel="noopener noreferrer"
+               href="https://twitter.com/intent/tweet?url=@url&text=@text"><span class="ic ic-x"></span> تويتر / X</a>
+            <a class="share-pill" target="_blank" rel="noopener noreferrer"
+               href="@whatsApp"><span class="ic ic-whatsapp"></span> واتساب</a>
+        </div>
+
+        <a class="back-link" asp-page="/Index"><span class="ic ic-arrow-right"></span> الرجوع إلى المقالات</a>
+    </div>
+</article>

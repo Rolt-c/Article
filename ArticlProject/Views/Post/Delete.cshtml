@@ -1,0 +1,30 @@
+@model AuthorPost
+@{
+    ViewData["Title"] = "حذف مشاركة";
+}
+
+<div class="row">
+    <div class="col-lg-9">
+        <div class="danger-banner">
+            <span class="ic ic-alert"></span>
+            <div><strong>هل أنت متأكد من هذا الإجراء؟</strong>لا يمكن استعادة البيانات.</div>
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="panel mb-3">
+            <dl class="detail-list">
+                <dt>@Html.DisplayNameFor(m => m.PostCategory)</dt><dd><span class="tag">@Model.PostCategory</span></dd>
+                <dt>@Html.DisplayNameFor(m => m.PostTitle)</dt><dd class="fw-semibold">@Model.PostTitle</dd>
+                <dt>@Html.DisplayNameFor(m => m.PostDescription)</dt><dd style="white-space: pre-line">@Model.PostDescription</dd>
+                <dt>@Html.DisplayNameFor(m => m.PostImageUrl)</dt><dd><img src="~/Images/@Model.PostImageUrl" class="img-fluid rounded" style="max-height:220px" alt="" /></dd>
+                <dt>@Html.DisplayNameFor(m => m.AddedDate)</dt><dd>@ArabicDate.Format(Model.AddedDate)</dd>
+            </dl>
+        </div>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-actions mt-0">
+                <button type="submit" class="btn btn-danger"><span class="ic ic-trash"></span> حذف</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">الرجوع إلى المشاركات</a>
+            </div>
+        </form>
+    </div>
+</div>
